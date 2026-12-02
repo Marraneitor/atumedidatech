@@ -4,6 +4,7 @@ import './globals.css';
 import { SITE } from '@/lib/config';
 import { DICTS } from '@/lib/i18n';
 import VisitBeacon from '@/components/VisitBeacon';
+import { LEGAL } from '@/lib/legal';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-jakarta', display: 'swap' });
@@ -41,14 +42,30 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+  '@type': 'LocalBusiness',
+  '@id': `${SITE.url}/#negocio`,
   name: 'A TU MEDIDA TECH',
+  legalName: LEGAL.holder,
+  taxID: LEGAL.rfc,
+  founder: { '@type': 'Person', name: LEGAL.holder },
   url: SITE.url,
+  email: LEGAL.email,
   logo: `${SITE.url}/assets/img/logo-512.png`,
   image: `${SITE.url}/assets/img/og-image.png`,
-  telephone: SITE.contact.phoneDisplay,
+  telephone: LEGAL.phone,
   areaServed: 'Worldwide',
-  address: { '@type': 'PostalAddress', addressCountry: 'MX' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${LEGAL.address.street}, ${LEGAL.address.colony}`,
+    addressLocality: LEGAL.address.city,
+    addressRegion: LEGAL.address.state,
+    postalCode: LEGAL.address.zip,
+    addressCountry: LEGAL.address.countryCode,
+  },
+  contactPoint: [
+    { '@type': 'ContactPoint', contactType: 'customer service', telephone: LEGAL.phone, email: LEGAL.email, availableLanguage: ['es', 'en', 'pt'] },
+    { '@type': 'ContactPoint', contactType: 'sales', telephone: LEGAL.whatsapp, availableLanguage: ['es', 'en', 'pt'] },
+  ],
   sameAs: [SITE.contact.facebook],
   priceRange: 'MXN 1500+',
   knowsLanguage: ['es', 'en', 'pt'],

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { SITE } from '@/lib/config';
 import { usePrefs } from '@/lib/prefs';
 import { PrefSelects } from './Header';
+import { LegalInfo } from './LegalInfo';
 import { EASE, FacebookIcon, Icon, Logo, MagneticButton, Reveal, WhatsAppIcon } from './ui';
 
 type Status = { kind: 'idle' | 'sending' | 'ok' | 'err' | 'invalid' };
@@ -324,7 +325,8 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-14 flex max-w-7xl flex-col gap-2 border-t border-line px-5 pt-8 text-xs text-dim sm:flex-row sm:justify-between sm:px-8">
+      <LegalInfo />
+      <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-2 border-t border-line px-5 pt-8 text-xs text-dim sm:flex-row sm:justify-between sm:px-8">
         <p>© {year} A TU MEDIDA TECH. {t.footer.rights}</p>
         <p>{t.footer.made}</p>
       </div>

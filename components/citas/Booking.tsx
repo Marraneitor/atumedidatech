@@ -4,6 +4,7 @@ import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
 import { SITE } from '@/lib/config';
 import { DUR, EASE, Icon, Logo, WhatsAppIcon } from '@/components/ui';
+import { LegalFooter } from '@/components/LegalInfo';
 
 type MType = { id: number; name: string; description: string; duration: number; mediums: string[] };
 type Info = { demo: boolean; owner: string; welcome: string; timezone: string; whatsapp: string; mediums: Record<string, string>; types: MType[] };
@@ -458,9 +459,7 @@ export default function Booking() {
             </div>
           </section>
         </main>
-        <footer className="relative mx-auto max-w-6xl border-t border-line px-4 py-6 text-sm text-dim sm:px-6">
-          © {new Date().getFullYear()} A TU MEDIDA TECH · <a href="/" className="hover:text-ink">atumedidatech.online</a>
-        </footer>
+        <LegalFooter />
       </div>
     </MotionConfig>
   );
