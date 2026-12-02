@@ -1,5 +1,6 @@
 'use client';
 
+import LegalInfo from '@/components/LegalInfo';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
 import { SITE } from '@/lib/config';
@@ -459,7 +460,8 @@ export default function Booking() {
           </section>
         </main>
         <footer className="relative mx-auto max-w-6xl border-t border-line px-4 py-6 text-sm text-dim sm:px-6">
-          © {new Date().getFullYear()} A TU MEDIDA TECH · <a href="/" className="hover:text-ink">atumedidatech.online</a>
+          <LegalInfo className="mb-6" />
+          © {new Date().getFullYear()} A TU MEDIDA TECH. Todos los derechos reservados. · <a href="/" className="hover:text-ink">atumedidatech.online</a>
         </footer>
       </div>
     </MotionConfig>

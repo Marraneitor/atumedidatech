@@ -14,6 +14,20 @@ export const SITE = {
     phoneDisplay: '+52 922 139 3994', // teléfono para llamadas
     phoneLink: '+529221393994',
     facebook: 'https://www.facebook.com/profile.php?id=61577393532574',
+    email: 'atumedidatech@gmail.com',
+  },
+
+  /* Datos legales del titular (pie de página, páginas legales y JSON-LD). Requisito de verificación de Meta. */
+  legal: {
+    holder: 'Joel Maciel Villalobos',
+    brand: 'A TU MEDIDA TECH',
+    rfc: 'MAVJ990401TQ3',
+    address: 'Coahuila 36, Col. Emiliano Zapata, Minatitlán, Veracruz, C.P. 96818, México',
+    street: 'Coahuila 36, Col. Emiliano Zapata',
+    city: 'Minatitlán',
+    region: 'Veracruz',
+    postalCode: '96818',
+    updated: '2 de diciembre de 2026',
   },
 
   /* EmailJS (formulario por correo) */

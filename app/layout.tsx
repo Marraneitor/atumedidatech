@@ -39,16 +39,32 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 };
 
+const L = SITE.legal;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+  '@type': 'LocalBusiness',
+  '@id': `${SITE.url}/#negocio`,
   name: 'A TU MEDIDA TECH',
+  legalName: L.holder,
+  taxID: L.rfc,
   url: SITE.url,
   logo: `${SITE.url}/assets/img/logo-512.png`,
   image: `${SITE.url}/assets/img/og-image.png`,
   telephone: SITE.contact.phoneDisplay,
+  email: SITE.contact.email,
   areaServed: 'Worldwide',
-  address: { '@type': 'PostalAddress', addressCountry: 'MX' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: L.street,
+    addressLocality: L.city,
+    addressRegion: L.region,
+    postalCode: L.postalCode,
+    addressCountry: 'MX',
+  },
+  contactPoint: [
+    { '@type': 'ContactPoint', telephone: SITE.contact.phoneDisplay, contactType: 'customer service', availableLanguage: ['es', 'en', 'pt'] },
+    { '@type': 'ContactPoint', telephone: SITE.contact.waDisplay, contactType: 'sales', description: 'WhatsApp' },
+  ],
   sameAs: [SITE.contact.facebook],
   priceRange: 'MXN 1500+',
   knowsLanguage: ['es', 'en', 'pt'],
