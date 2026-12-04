@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } fr
 import { useEffect, useState } from 'react';
 import { SITE, type Lang } from '@/lib/config';
 import { usePrefs } from '@/lib/prefs';
+import { BURGER } from '@/lib/srysraburger';
 import { TabBar, TABS, useTabs } from './Tabs';
 import { EASE, Icon, Logo, WhatsAppIcon } from './ui';
 
@@ -84,8 +85,11 @@ export default function Header() {
             <Logo />
           </a>
 
-          <nav className="ml-auto hidden xl:block" aria-label="Principal">
+          <nav className="ml-auto hidden items-center gap-3 xl:flex" aria-label="Principal">
             <TabBar />
+            <a href={BURGER.path} className="text-sm font-semibold whitespace-nowrap text-muted transition hover:text-ink">
+              {BURGER.name}
+            </a>
           </nav>
 
           <div className="ml-auto flex items-center gap-2 xl:ml-3">
@@ -158,6 +162,15 @@ export default function Header() {
                     </button>
                   </motion.li>
                 ))}
+                <motion.li variants={{ hide: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}>
+                  <a
+                    href={BURGER.path}
+                    className="flex w-full items-center justify-between border-b border-line py-4 text-left font-display text-3xl font-semibold tracking-[-0.012em]"
+                  >
+                    {BURGER.name}
+                    <Icon name="arrow" className="size-5 text-dim" />
+                  </a>
+                </motion.li>
               </ul>
               <motion.div variants={{ hide: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }} className="mt-auto space-y-3">
                 <PrefSelects stack />

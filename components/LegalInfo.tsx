@@ -1,4 +1,5 @@
 import { SITE } from '@/lib/config';
+import { BURGER } from '@/lib/srysraburger';
 
 const L = SITE.legal;
 const C = SITE.contact;
@@ -42,6 +43,9 @@ export default function LegalInfo({ className = '' }: { className?: string }) {
             </li>
           ))}
         </ul>
+        <p className="mt-4">
+          Nuestras marcas: <a href={BURGER.path} className={link}>{BURGER.name}</a>
+        </p>
       </nav>
     </div>
   );
