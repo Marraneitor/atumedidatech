@@ -1,5 +1,5 @@
 import { SITE } from '@/lib/config';
-import { BURGER } from '@/lib/srysraburger';
+import { MARCAS_PIE } from '@/lib/marcas';
 
 const L = SITE.legal;
 const C = SITE.contact;
@@ -43,9 +43,14 @@ export default function LegalInfo({ className = '' }: { className?: string }) {
             </li>
           ))}
         </ul>
-        <p className="mt-4">
-          Nuestras marcas: <a href={BURGER.path} className={link}>{BURGER.name}</a>
-        </p>
+        <p className="mt-5 font-mono text-[11px] tracking-[.08em] text-dim uppercase">Marcas</p>
+        <ul className="mt-2 space-y-2">
+          {MARCAS_PIE.map((m) => (
+            <li key={m.href}>
+              <a href={m.href} className={link}>{m.name}</a>
+            </li>
+          ))}
+        </ul>
       </nav>
     </div>
   );

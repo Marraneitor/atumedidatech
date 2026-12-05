@@ -6,7 +6,6 @@ import { usePrefs } from '@/lib/prefs';
 import { AI_MODELS, PROJECTS, SECTIONS, type AiModel, type Project, type SectionId } from '@/lib/projects';
 import { DUR, EASE, Icon, Laptop, Phone, Reveal } from './ui';
 import { PageHead } from './ServiceList';
-import { BURGER } from '@/lib/srysraburger';
 
 const byId = (id: string) => PROJECTS.find((p) => p.id === id);
 
@@ -307,31 +306,7 @@ export default function Portfolio() {
         </Reveal>
       </div>
 
-      <Reveal as="article" id="work-brands" className="mx-auto mt-14 max-w-7xl scroll-mt-24 px-5 sm:px-8" aria-labelledby="work-brands-title">
-        <a
-          href={BURGER.path}
-          className="group surface grid overflow-hidden rounded-3xl transition-colors duration-300 hover:border-white/20 focus-visible:outline-offset-[-2px] md:grid-cols-12"
-        >
-          <div className="flex flex-col justify-center gap-3 p-6 sm:p-8 md:col-span-7 lg:p-10">
-            <span className="text-[11px] font-medium tracking-[.08em] text-accent uppercase">{t.work.brands.eyebrow}</span>
-            <h3 id="work-brands-title" className="font-display text-2xl font-bold tracking-[-0.012em] sm:text-[2rem]">{t.work.brands.t}</h3>
-            <p className="max-w-[58ch] text-[15px] leading-relaxed text-muted text-pretty">{t.work.brands.d}</p>
-            <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-ink">
-              {t.work.brands.cta}
-              <span className="grid size-9 place-items-center rounded-full border border-line transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-bg">
-                <Icon name="arrow" className="size-4" />
-              </span>
-            </span>
-          </div>
-          <div className="relative overflow-hidden bg-[radial-gradient(120%_90%_at_50%_0%,rgba(56,189,248,.14),transparent_62%)] px-[10%] pt-8 pb-8 md:col-span-5 md:border-l md:border-line">
-            <div className="transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-1.5">
-              <Laptop src="/assets/img/projects/srsburger.webp" alt="" />
-            </div>
-          </div>
-        </a>
-      </Reveal>
-
-      <div className="mt-16 flex flex-col gap-16 sm:gap-20">
+      <div className="mt-14 flex flex-col gap-16 sm:gap-20">
         {rows.map((r, i) => (
           <SectionRow key={r.id} id={r.id} n={i + 1} />
         ))}

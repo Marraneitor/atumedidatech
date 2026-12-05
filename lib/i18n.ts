@@ -29,7 +29,6 @@ const es = {
     count: '{n} proyectos',
     modelsCount: '{n} modelos',
     aiTag: 'Modelo IA',
-    brands: { eyebrow: 'Nuestras marcas', t: 'SR Y SRA BURGER', d: 'Nuestra marca de hamburguesas, hotdogs, boneless y papas en Minatitlán, Veracruz. Menú, pedidos por WhatsApp y redes sociales.', cta: 'Ver página' },
     sections: {
       best: { t: 'Proyectos destacados', d: 'Negocios reales con su propio dominio. Entra y compruébalo tú mismo.' },
       ai: { t: 'Modelos IA para marketing', d: 'Modelos creadas con IA para tus anuncios, catálogos y redes. Sin sesión de fotos y con el estilo de tu marca.' },
@@ -276,7 +275,6 @@ const en: Dict = {
     count: '{n} projects',
     modelsCount: '{n} models',
     aiTag: 'AI model',
-    brands: { eyebrow: 'Our brands', t: 'SR Y SRA BURGER', d: 'Our own burger brand: burgers, hot dogs, boneless wings and fries in Minatitlán, Veracruz. Menu, WhatsApp orders and social media.', cta: 'View page' },
     sections: {
       best: { t: 'Featured projects', d: 'Real businesses with their own domain. Visit them and see for yourself.' },
       ai: { t: 'AI models for marketing', d: 'AI-generated models for your ads, catalogs and social media. No photo shoot, in your brand’s style.' },
@@ -521,7 +519,6 @@ const pt: Dict = {
     count: '{n} projetos',
     modelsCount: '{n} modelos',
     aiTag: 'Modelo IA',
-    brands: { eyebrow: 'Nossas marcas', t: 'SR Y SRA BURGER', d: 'Nossa marca de hambúrgueres, hot dogs, boneless e batatas fritas em Minatitlán, Veracruz. Cardápio, pedidos pelo WhatsApp e redes sociais.', cta: 'Ver página' },
     sections: {
       best: { t: 'Projetos em destaque', d: 'Negócios reais com domínio próprio. Entre e confira você mesmo.' },
       ai: { t: 'Modelos IA para marketing', d: 'Modelos criadas com IA para seus anúncios, catálogos e redes. Sem sessão de fotos e com o estilo da sua marca.' },
