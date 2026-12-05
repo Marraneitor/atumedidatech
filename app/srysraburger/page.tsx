@@ -40,14 +40,14 @@ export default function SrYSraBurger() {
           <a href="/" aria-label="A TU MEDIDA TECH, ir al inicio">
             <Logo />
           </a>
-          <a href="/#portafolio" className="text-sm text-muted transition hover:text-ink">Volver al portafolio</a>
+          <a href="/" className="text-sm text-muted transition hover:text-ink">Volver al inicio</a>
         </div>
       </header>
 
       <main className="mx-auto max-w-5xl px-5 sm:px-8">
         {/* Portada */}
         <section className="py-14 sm:py-20" aria-labelledby="titulo">
-          <p className={eyebrow}>Nuestras marcas · Restaurante</p>
+          <p className={eyebrow}>Marcas · Restaurante</p>
           <h1 id="titulo" className="mt-4 font-display text-5xl leading-[1.04] font-extrabold tracking-[-0.022em] text-balance sm:text-7xl">
             {B.name}
           </h1>
