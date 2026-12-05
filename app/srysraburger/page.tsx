@@ -21,6 +21,9 @@ const jsonLd = {
   name: B.name,
   url: `${SITE.url}${B.path}`,
   servesCuisine: 'Hamburguesas',
+  openingHours: B.openingHours,
+  hasMenu: `${SITE.url}${B.path}#menu`,
+  priceRange: 'MXN 25-680',
   telephone: B.phoneLink,
   address: { '@type': 'PostalAddress', addressLocality: B.city, addressRegion: B.region, addressCountry: 'MX' },
   sameAs: [B.facebook, B.instagram],
@@ -76,30 +79,22 @@ export default function SrYSraBurger() {
         <section id="menu" className="scroll-mt-8 border-t border-line py-14 sm:py-20" aria-labelledby="menu-titulo">
           <p className={eyebrow}>Menú</p>
           <h2 id="menu-titulo" className={h2}>Menú</h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <p className="mt-4 max-w-[58ch] text-[15px] leading-relaxed text-muted text-pretty">Servicio para llevar. Precios en pesos mexicanos.</p>
+          <div className="mt-10 grid items-start gap-5 md:grid-cols-2">
             {MENU.map((cat) => (
               <article key={cat.id} id={cat.id} className="surface rounded-3xl p-6 sm:p-7" aria-labelledby={`${cat.id}-t`}>
                 <h3 id={`${cat.id}-t`} className="font-display text-xl font-bold tracking-[-0.012em]">{cat.title}</h3>
-                <ul className="mt-5 divide-y divide-line">
-                  {cat.items.map((it, i) =>
-                    it.name ? (
-                      <li key={i} className="flex items-start justify-between gap-4 py-4">
-                        <div>
-                          <p className="font-semibold text-ink">{it.name}</p>
-                          {it.desc && <p className="mt-1 text-sm leading-relaxed text-muted text-pretty">{it.desc}</p>}
-                        </div>
-                        {it.price && <p className="shrink-0 font-semibold text-accent tabular-nums">{it.price}</p>}
-                      </li>
-                    ) : (
-                      <li key={i} className="flex items-start justify-between gap-4 py-4" aria-label="Producto por agregar">
-                        <div aria-hidden="true">
-                          <p className="font-semibold text-dim">Nombre del producto</p>
-                          <p className="mt-1 text-sm text-dim/80">Descripción</p>
-                        </div>
-                        <p aria-hidden="true" className="shrink-0 font-semibold text-dim tabular-nums">$ —</p>
-                      </li>
-                    ),
-                  )}
+                {cat.note && <p className="mt-2 text-sm leading-relaxed text-dim text-pretty">{cat.note}</p>}
+                <ul className="mt-4 divide-y divide-line">
+                  {cat.items.map((it) => (
+                    <li key={it.name} className="flex items-start justify-between gap-4 py-3.5">
+                      <div>
+                        <p className="font-semibold text-ink">{it.name}</p>
+                        {it.desc && <p className="mt-1 text-sm leading-relaxed text-muted text-pretty">{it.desc}</p>}
+                      </div>
+                      <p className="shrink-0 font-semibold whitespace-nowrap text-accent tabular-nums">{it.price}</p>
+                    </li>
+                  ))}
                 </ul>
               </article>
             ))}
